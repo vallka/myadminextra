@@ -127,6 +127,7 @@ This single switch controls which API endpoints and keys the JS uses throughout.
 6. **`upload.php` referrer check** is not CSRF-safe — relies on `HTTP_REFERER`.
 7. **Mixed async styles** — some functions use `async/await`, others use jQuery `.ajax()` callbacks.
 8. **Heavy global state** — variables like `tracking_link`, `transcopy_data`, `qqq`, `ups_error` pollute global scope.
+9. **Admin controllers need a `ps_tab` row per shop** — `AdminPrintDeliverySlips` only routes if `ps_tab` has `class_name=AdminPrintDeliverySlips, module=myadminextra`. Now declared in `$tabs` (created on install/reset only). gellifique.eu was missing it until 2026-11-19 → "controller is missing or invalid". Any new admin controller: reset the module or add the tab by hand on **both** shops. See `NOTES.md`.
 
 ---
 

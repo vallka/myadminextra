@@ -32,6 +32,22 @@ class Myadminextra extends Module
 {
     protected $config_form = false;
 
+    /**
+     * Hidden admin tabs for this module's ModuleAdminControllers.
+     * PrestaShop 1.7 routes index.php?controller=X to a module controller only if
+     * a ps_tab row with class_name=X and module=myadminextra exists. PS creates
+     * these on install()/reset; existing installs need the row added manually
+     * (see NOTES.md).
+     */
+    public $tabs = [
+        [
+            'name' => 'Print Delivery Slips',
+            'class_name' => 'AdminPrintDeliverySlips',
+            'visible' => false,
+            'parent_class_name' => '',
+        ],
+    ];
+
     public function __construct()
     {
         $this->name = 'myadminextra';

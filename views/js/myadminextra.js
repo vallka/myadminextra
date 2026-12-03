@@ -19,6 +19,7 @@ const SPECIAL_POSTCODES = [
     /^TR(21|22|23|24|25)/i,   // Isles of Scilly TR21-TR25
     /^ZE/i,    // Shetland ZE1-ZE3
     /^PH(33|34|42|43|44)/i,   // Fort William etc.
+    /^PE13\s*4ER$/i,   // single address PE13 4ER
 ];
 
 window.onload = function(e){ 
@@ -1042,6 +1043,7 @@ async function setup_product_list() {
                             w = ' ('+proc_quantity+')';
                             if (w) $(td_qnt).append(w);
                         }
+                        /*
                         if (prod['kg']) {
                             let td_qnt = $(tr).find('td.product-sav-quantity')[0];
                             let kg = prod['kg'];
@@ -1051,6 +1053,20 @@ async function setup_product_list() {
                             }
                             if (w) {
                                 $(td_qnt).html($(td_qnt).html().replace('<br>+'+kg+'kg',''));
+                                $(td_qnt).append(w);
+                            }
+                        }
+                       */
+                        if (prod['kg_odoo']) {
+                            let td_qnt = $(tr).find('td.product-sav-quantity')[0];
+                            let kg = prod['kg_odoo'];
+                            let w = '';
+                            if (kg && parseFloat(kg)>0) {
+                                kg = parseFloat(parseFloat(kg).toFixed(2));
+                                w += '<br>+'+kg+'kg';
+                            }
+                            if (w) {
+                                //$(td_qnt).html($(td_qnt).html().replace('<br>+'+kg+'kg',''));
                                 $(td_qnt).append(w);
                             }
                         }
@@ -1193,12 +1209,17 @@ async function setup_order_list() {
                     if (isUK) {
                         td.text('UK')
                     }
-                    const isSpecialPostcode = SPECIAL_POSTCODES.some(re => re.test(addr['postcode']));
+                    const isES = td.text().match(/(Spain)|(España)/);
+
+                    const isSpecialPostcode = ((host=='www.gellifique.co.uk') && SPECIAL_POSTCODES.some(re => re.test(addr['postcode'])));
                     const postcodeHtml = isSpecialPostcode
                         ? '<span class="badge badge-warning rounded" style="font-size:100%">'+addr['postcode']+'</span>'
                         : addr['postcode'];
                     td.append('<br>'+postcodeHtml)
-                    if (!isUK) {
+                    if (!isUK && (host=='www.gellifique.co.uk')) {
+                        td.html('<span class="badge badge-info rounded" style="font-size:100%">'+td.html()+'</span>')
+                    }
+                    if (isES && (host=='www.gellifique.eu')) {
                         td.html('<span class="badge badge-info rounded" style="font-size:100%">'+td.html()+'</span>')
                     }
                     td.attr('data-name',addr['firstname']+' '+addr['lastname']);
@@ -1725,16 +1746,50 @@ function setup_product_reorder() {
 // ============================================================
 
 function setup_product_actions() {
-    const js_tocken = admin_modules_link.match(/_token=(\w*)/)[1];
-    console.log('setup_product_actions '+js_tocken);
-    if ($('body.adminproducts #form_id_product').length>0) {
-        $('.adminproducts .product-header .toolbar').prepend('<a target="_blank" href="https://blog.gellifique.co.uk/stats/stock?id_product='+
+  const js_tocken = admin_modules_link.match(/_token=(\w*)/)[1];
+  console.log('setup_product_actions '+js_tocken);
+  if ($('body.adminproducts #form_id_product').length>0) {
+    
+    $('.adminproducts .product-header .toolbar').prepend('<a target="_blank" href="https://blog.gellifique.co.uk/stats/stock?id_product='+
             $('body.adminproducts #form_id_product').val() + 
             '" class="toolbar-button"><i class="material-icons")>assessment</i><span class="title">Stock</span></a>');    
-        $('.adminproducts .product-header .toolbar').prepend('<a target="_blank" href="/modules/custom_reporting/view.php?id=12&param='+
+  
+    $('.adminproducts .product-header .toolbar').prepend('<a target="_blank" href="/modules/custom_reporting/view.php?id=12&param='+
             $('body.adminproducts #form_id_product').val() + '&_token='+js_tocken +
             '" class="toolbar-button"><i class="material-icons")>assessment</i><span class="title">Orders</span></a>');    
+
+    $('a.btn-sales').hide();    
+
+    if ($('input[name=show_variations]:checked').val()==1) {
+      let tries = 0;
+      const poll = setInterval(function () {
+          const rows = $('#combinations tr.combination.loaded');
+          if (rows.length || ++tries > 50) { // give up after ~10s
+              clearInterval(poll);
+              if (rows.length) {
+                  let combinationIds = rows.map(function () { return Number($(this).attr('data')); }).get();
+                  console.log('==combinationIds');
+                  console.log(combinationIds);
+
+                  // for each combination, add a button to the toolbar
+                  combinationIds.forEach(function (combinationId) {
+                      const button = $('<a target="_blank" href="/modules/custom_reporting/view.php?id=22&param=' +
+                          $('body.adminproducts #form_id_product').val() + '-' + combinationId + '&_token=' + js_tocken +
+                          '" class="toolbar-button"><i class="material-icons">assessment</i><span class="title">Sales</span></a>');
+                      $('.adminproducts .product-header .toolbar').prepend(button);
+                  });
+              }
+          }
+      }, 200);
     }
+
+    if ($('input[name=show_variations]:checked').val()==0) {
+        $('.adminproducts .product-header .toolbar').prepend('<a target="_blank" href="/modules/custom_reporting/view.php?id=22&param='+
+            $('body.adminproducts #form_id_product').val() + '-0-' + '&_token='+js_tocken +
+            '" class="toolbar-button"><i class="material-icons")>assessment</i><span class="title">Sales</span></a>');    
+    }
+
+  }
 }
 
 // ============================================================

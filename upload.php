@@ -85,7 +85,7 @@ function parse_delivery_record($record)
     $tracking = str_replace(' ', '', "{$con}&{$record[8]}");
 
     $delivered = preg_match('/^(Delivered)|(Picked up)/i', $record[5])
-        and !preg_match('/^(Delivered to requested DPD Pickup Shop)/i', $record[5]);
+        && !preg_match('/^(Delivered to requested DPD Pickup Shop)/i', $record[5]);
 
     return [
         'order' => $record[1],

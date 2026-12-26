@@ -12,6 +12,10 @@ if ($_SERVER['REQUEST_METHOD'] !== 'POST' || !empty($_SERVER['HTTP_REFERER']) &&
 // Include the PrestaShop configuration file
 include(dirname(__FILE__).'/../../config/config.inc.php');
 
+// Logged-in employees only (pass cookie set on every back-office page)
+require_once dirname(__FILE__).'/../custom_reporting/access.php';
+gq_require_access();
+
 // Order states a 'shipment' file is allowed to set a tracking number for:
 // 2 Payment accepted, 3 Processing in progress, 39 Processing - scanned,
 // 20 Ready to ship - DPD, 40 Ready to ship - Royal Mail, 4 Shipped

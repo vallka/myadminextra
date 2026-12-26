@@ -250,6 +250,13 @@ class Myadminextra extends Module
             $this->context->controller->addCSS($this->_path.'views/css/back.css');
         }*/
 
+        // pass for the report pages (custom_reporting, adminextrainfo)
+        $access = _PS_MODULE_DIR_ . 'custom_reporting/access.php';
+        if ($this->context->employee->isLoggedBack() && is_file($access)) {
+            require_once $access;
+            gq_reports_set_cookie();
+        }
+
         // API token for app.gellifique.co.uk: only for a logged-in employee, never in a public file
         $token = $this->context->employee->isLoggedBack() ? json_encode((string) Configuration::getGlobalValue('MYADMINEXTRA_API_TOKEN')) : '""';
         // read-only webservice keys: this shop, and the UK shop (products/categories, for "copy from UK")

@@ -16,6 +16,13 @@ class AdminPrintDeliverySlipsController extends ModuleAdminController
     public function __construct()
     {
         parent::__construct();
+
+        // The PDF is sent from this constructor, before PrestaShop's own login check (init()) would run
+        if (!$this->context->employee || !$this->context->employee->isLoggedBack()) {
+            header('HTTP/1.1 403 Forbidden');
+            die('Please log in to the back office first.');
+        }
+
         if ($this->write_log) {
             PrestaShopLogger::addLog('AdminPrintDeliverySlipsController:'.Tools::getValue('ids').':'.Tools::getValue('n'), 1, null, 'ProductBarcodes', null, true);
         }
@@ -29,7 +36,7 @@ class AdminPrintDeliverySlipsController extends ModuleAdminController
     {
 
         $ids = Tools::getValue('ids');
-        $ids = explode(',', $ids);
+        $ids = array_filter(array_map('intval', explode(',', (string) $ids))) ?: [0];
         $this->processGenerateOrderSlipsPDF($ids);
 
     }

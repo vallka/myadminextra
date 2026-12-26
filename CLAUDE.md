@@ -124,7 +124,7 @@ This single switch controls which API endpoints and keys the JS uses throughout.
 3. **Conflicted JS files** (`myadminextra (conflicted).js`, `myadminextra (conflicted 1).js`) are stale merge artifacts, identical to each other, older than the current file. Safe to delete.
 4. **Multiple old JS snapshots** (`myadminextra-old.js`, `myadminextra-1768.js`) clutter `views/js/` but are not loaded.
 5. **Hardcoded API tokens** in JS are browser-visible. This is accepted for a private admin-only module.
-6. **`upload.php` referrer check** is not CSRF-safe — relies on `HTTP_REFERER`.
+6. **`upload.php`** needs the `gq_reports` employee pass since 2026-12-26 (`custom_reporting/access.php`, must be installed); the referrer check stays as a second layer.
 7. **Mixed async styles** — some functions use `async/await`, others use jQuery `.ajax()` callbacks.
 8. **Heavy global state** — variables like `tracking_link`, `transcopy_data`, `qqq`, `ups_error` pollute global scope.
 9. **Admin controllers need a `ps_tab` row per shop** — `AdminPrintDeliverySlips` only routes if `ps_tab` has `class_name=AdminPrintDeliverySlips, module=myadminextra`. Now declared in `$tabs` (created on install/reset only). gellifique.eu was missing it until 2026-11-19 → "controller is missing or invalid". Any new admin controller: reset the module or add the tab by hand on **both** shops. See `NOTES.md`.

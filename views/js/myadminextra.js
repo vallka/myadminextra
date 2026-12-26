@@ -338,7 +338,7 @@ function get_dpd(ids='') {
     $.ajax({
       dataType: "json",
       url: url,
-      headers: {"Authorization": "Token 6b246cc18769c6ec02dc20009649d5ae5903d454"},
+      headers: {"Authorization": "Token " + window.myadminextra_token},
       success: function(data) {
         //console.log(data)
 
@@ -560,7 +560,7 @@ function do_bulk_update() {
       },
       dataType: "json",
       url: url,
-      headers: {"Authorization": "Token 6b246cc18769c6ec02dc20009649d5ae5903d454"},
+      headers: {"Authorization": "Token " + window.myadminextra_token},
       success: function(data) {
         console.log(data)
         alert('Updated: '+data['updated'])
@@ -636,7 +636,7 @@ function get_dhl(ho=0,id=0) {
     $.ajax({
       dataType: "json",
       url: url,
-      headers: {"Authorization": "Token 6b246cc18769c6ec02dc20009649d5ae5903d454"},
+      headers: {"Authorization": "Token " + window.myadminextra_token},
       success: function(data) {
         //console.log(data)
 
@@ -918,15 +918,15 @@ async function setup_product_list() {
             $(this).find('.product-edit.dropdown-toggle').before('<a class="btn a_productnotes_modal" href="#"><i class="material-icons">note_add</i></a> ');
         })
 
-        let token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+        let token = window.myadminextra_wskey;
         let host = 'www.gellifique.co.uk';
     
         if (window.location.hostname.indexOf('.eu')>=0 || window.location.hostname.indexOf('eu.')>=0) {
-            token = 'GDMMH7YNA6KYW51J5CZWVCFT62J7R34W';
+            token = window.myadminextra_wskey;
             host = 'www.gellifique.eu';
         }
         if (window.location.hostname.indexOf('test.')>=0) {
-            token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+            token = window.myadminextra_wskey;
             host = 'test.gellifique.co.uk';
         }
 
@@ -1118,15 +1118,15 @@ async function setup_order_list() {
             $(this).attr('data-order-id',$(this).find('td[class*="column-orders_bulk"] input').attr('value'))
         })
 
-        let token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+        let token = window.myadminextra_wskey;
         let host = 'www.gellifique.co.uk';
     
         if (window.location.hostname.indexOf('.eu')>=0 || window.location.hostname.indexOf('eu.')>=0) {
-            token = 'GDMMH7YNA6KYW51J5CZWVCFT62J7R34W';
+            token = window.myadminextra_wskey;
             host = 'www.gellifique.eu';
         }
         if (window.location.hostname.indexOf('test.')>=0) {
-            token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+            token = window.myadminextra_wskey;
             host = 'test.gellifique.co.uk';
         }
 
@@ -1443,7 +1443,7 @@ function setup_transcopy_actions() {
             $('#a_copy_from_uk').click(function() {
                 transcopy_data=null;
 
-                let token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+                let token = window.myadminextra_wskey_uk;
                 let host = 'www.gellifique.co.uk';
 
                 if (need_button=="product") {
@@ -1604,7 +1604,7 @@ function setup_productnotes_actions() {
                     url: url,
                     //headers: {"Referrer-Policy": "no-referrer-when-downgrade"},
                     headers: {
-                        "Authorization": "Token e98f798b7deda3402bdae0d6f42f786dd7082a4c"
+                        "Authorization": "Token " + window.myadminextra_token
                     },
                     success: function(data) {
                         //console.log(data)
@@ -1646,7 +1646,7 @@ function setup_productnotes_actions() {
                     dataType: "json",
                     url: url,
                     headers: {
-                        "Authorization": "Token e98f798b7deda3402bdae0d6f42f786dd7082a4c"
+                        "Authorization": "Token " + window.myadminextra_token
                     },
                     success: function(data) {
                         console.log(data)
@@ -1801,17 +1801,17 @@ async function setup_product_pack_info() {
     if ($('body.adminproducts #form_id_product').length>0) {
         if ($('#form_step1_type_product').val()==1) { // pack
 
-            let token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+            let token = window.myadminextra_wskey;
             let host = 'www.gellifique.co.uk';
             let ids = [];
             let li_ids = {};
         
             if (window.location.hostname.indexOf('.eu')>=0 || window.location.hostname.indexOf('eu.')>=0) {
-                token = 'GDMMH7YNA6KYW51J5CZWVCFT62J7R34W';
+                token = window.myadminextra_wskey;
                 host = 'www.gellifique.eu';
             }
             if (window.location.hostname.indexOf('test.')>=0) {
-                token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+                token = window.myadminextra_wskey;
                 host = 'test.gellifique.co.uk';
             }
 
@@ -1909,15 +1909,15 @@ async function setup_order_in_stock() {
         }
 
 
-        let token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+        let token = window.myadminextra_wskey;
         let host = 'www.gellifique.co.uk';
     
         if (window.location.hostname.indexOf('.eu')>=0 || window.location.hostname.indexOf('eu.')>=0) {
-            token = 'GDMMH7YNA6KYW51J5CZWVCFT62J7R34W';
+            token = window.myadminextra_wskey;
             host = 'www.gellifique.eu';
         }
         if (window.location.hostname.indexOf('test.')>=0) {
-            token = 'P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65';
+            token = window.myadminextra_wskey;
             host = 'test.gellifique.co.uk';
         }
 

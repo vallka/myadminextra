@@ -98,10 +98,10 @@ This single switch controls which API endpoints and keys the JS uses throughout.
 
 | Host | Purpose | Auth token in JS |
 |---|---|---|
-| `app.gellifique.co.uk` | Shipping, bulk product ops, customer data, DHL/UPS | `6b246cc18769c6ec02dc20009649d5ae5903d454` |
-| `blog.gellifique.co.uk` | Product notes, product reorder iframe | `e98f798b7deda3402bdae0d6f42f786dd7082a4c` |
-| `www.gellifique.co.uk/api/` | PS WebAPI (UK) | key `P7PBB7VK2Z5NZLQ27LRE314I3XMT7R65` |
-| `www.gellifique.eu/api/` | PS WebAPI (EU) | key `GDMMH7YNA6KYW51J5CZWVCFT62J7R34W` |
+| `app.gellifique.co.uk` | Shipping, bulk product ops, customer data, DHL/UPS | (token not stored here since 2026-12-26: shop config `MYADMINEXTRA_API_TOKEN`) |
+| `blog.gellifique.co.uk` | Product notes, product reorder iframe | (token not stored here since 2026-12-26: shop config `MYADMINEXTRA_API_TOKEN`) |
+| `www.gellifique.co.uk/api/` | PS WebAPI (UK) | (key not stored here since 2026-12-26: shop config `MYADMINEXTRA_WS_KEY`; eu's copy-from-UK uses `MYADMINEXTRA_WS_KEY_UK`) |
+| `www.gellifique.eu/api/` | PS WebAPI (EU) | (key not stored here since 2026-12-26: shop config `MYADMINEXTRA_WS_KEY`; eu's copy-from-UK uses `MYADMINEXTRA_WS_KEY_UK`) |
 | `test.gellifique.co.uk` | Test environment | |
 
 ### PrestaShop Config Keys Used

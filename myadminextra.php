@@ -241,7 +241,7 @@ class Myadminextra extends Module
     */
     public function hookBackOfficeHeader()
     {
-        $this->context->controller->addJS($this->_path.'views/js/myadminextra.js?' . $this->version . Configuration::get('MYADMINEXTRA_JS_TS', 1));
+        $this->context->controller->addJS($this->_path.'views/js/myadminextra.js?' . $this->version . '-' . filemtime(__DIR__.'/views/js/myadminextra.js'));
         //$this->context->controller->addCSS($this->_path.'views/css/myadminextra.css?' . $this->version . Configuration::get('MYADMINEXTRA_CSS_TS', 1));
         $this->context->controller->addCSS($this->_path.'views/css/myadminextra.css');
 
@@ -250,9 +250,18 @@ class Myadminextra extends Module
             $this->context->controller->addCSS($this->_path.'views/css/back.css');
         }*/
 
+        // API token for app.gellifique.co.uk: only for a logged-in employee, never in a public file
+        $token = $this->context->employee->isLoggedBack() ? json_encode((string) Configuration::getGlobalValue('MYADMINEXTRA_API_TOKEN')) : '""';
+        // read-only webservice keys: this shop, and the UK shop (products/categories, for "copy from UK")
+        $wskey = $this->context->employee->isLoggedBack() ? json_encode((string) Configuration::getGlobalValue('MYADMINEXTRA_WS_KEY')) : '""';
+        $wskeyUk = $this->context->employee->isLoggedBack() ? json_encode((string) Configuration::getGlobalValue('MYADMINEXTRA_WS_KEY_UK')) : '""';
+
         return <<<EOD
 <script>
 var myadminextra_param = {$this->context->employee->id};
+var myadminextra_token = {$token};
+var myadminextra_wskey = {$wskey};
+var myadminextra_wskey_uk = {$wskeyUk};
 </script>
 
 EOD;
@@ -261,7 +270,7 @@ EOD;
     public function hookDisplayBackOfficeFooter()
     {
         /* Place your code here. */
-        $this->context->controller->addJS($this->_path.'views/js/myadminextra.js?' . $this->version);
+        $this->context->controller->addJS($this->_path.'views/js/myadminextra.js?' . $this->version . '-' . filemtime(__DIR__.'/views/js/myadminextra.js'));
         
     }
 }

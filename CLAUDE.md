@@ -14,7 +14,6 @@ Version: 0.1.7.1
 myadminextra/
 ├── myadminextra.php               # Main module file — hooks, install, config page
 ├── upload.php                     # DPD CSV upload endpoint (updates shipping numbers)
-├── cron.php                       # Cron: sends review-invite emails after delivery
 ├── product_feed.php               # Google Shopping / generic product feed
 ├── product_feed_gs1.php           # GS1-format product feed
 ├── product_feed_fb.php            # Facebook product feed (UK)

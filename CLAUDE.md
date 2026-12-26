@@ -20,7 +20,6 @@ myadminextra/
 ├── product_feed_fb.php            # Facebook product feed (UK)
 ├── product_feed_fbeu.php          # Facebook product feed (EU)
 ├── get_products_ean13.php         # Returns product EAN13 / price data (DYMO labels)
-├── printDeliverySlips.php         # Legacy standalone delivery-slip PDF script
 ├── bartest.php                    # Barcode test page
 ├── controllers/
 │   └── admin/
